@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SignBridge — Voice & Sign Language Translator</title>
+    <meta name="description" content="Two-way communication bridge between voice and sign language. Translate speech to ASL signs or sign language to voice in real-time.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Ambient Background -->
+    <div class="ambient-bg">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+    </div>
+
+    <!-- Header -->
+    <header id="app-header">
+        <div class="logo">
+            <div class="logo-mark">
+                <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M16 2C8.268 2 2 8.268 2 16s6.268 14 14 14 14-6.268 14-14S23.732 2 16 2z" fill="url(#logo-grad)" opacity="0.15"/>
+                    <path d="M10 20v-6a2 2 0 1 1 4 0v6M14 14v-4a2 2 0 1 1 4 0v10M18 14v-5a2 2 0 1 1 4 0v11M22 15v-3a2 2 0 1 1 4 0v8a8 8 0 0 1-8 8h-4a8 8 0 0 1-6.928-4L5 16" stroke="url(#logo-grad)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <defs>
+                        <linearGradient id="logo-grad" x1="2" y1="2" x2="30" y2="30">
+                            <stop stop-color="#a78bfa"/>
+                            <stop offset="1" stop-color="#22d3ee"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+            <h1>Sign<span class="highlight">Bridge</span></h1>
+        </div>
+        <p class="subtitle">Two-way communication, made seamless</p>
+    </header>
+
+    <!-- Mode Selector -->
+    <section class="mode-selector-wrapper">
+        <div class="mode-selector" id="mode-selector">
+            <div class="mode-slider"></div>
+            <button class="mode-btn active" data-mode="voice-to-sign" id="btn-voice-to-sign">
+                <svg class="mode-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 1a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M15 9v1a5 5 0 0 1-10 0V9"/><line x1="10" y1="15" x2="10" y2="18"/></svg>
+                <span class="mode-arrow">
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+                </span>
+                <svg class="mode-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14v-4a2 2 0 1 1 4 0v4M10 10V8a2 2 0 1 1 4 0v6M14 10V7a2 2 0 1 1 4 0v7a6 6 0 0 1-6 6H9a6 6 0 0 1-5.196-3L2 14"/></svg>
+                <span class="mode-label">Voice to Sign</span>
+            </button>
+            <button class="mode-btn" data-mode="sign-to-voice" id="btn-sign-to-voice">
+                <svg class="mode-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14v-4a2 2 0 1 1 4 0v4M10 10V8a2 2 0 1 1 4 0v6M14 10V7a2 2 0 1 1 4 0v7a6 6 0 0 1-6 6H9a6 6 0 0 1-5.196-3L2 14"/></svg>
+                <span class="mode-arrow">
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+                </span>
+                <svg class="mode-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5zM19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                <span class="mode-label">Sign to Voice</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- ======================== -->
+    <!-- VOICE TO SIGN MODE       -->
+    <!-- ======================== -->
+    <main id="voice-to-sign-panel" class="panel active">
+        <div class="panel-grid">
+            <!-- Input Side -->
+            <div class="card input-card">
+                <div class="card-header">
+                    <div class="card-icon-wrap">
+                        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 1a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M15 9v1a5 5 0 0 1-10 0V9"/><line x1="10" y1="15" x2="10" y2="18"/></svg>
+                    </div>
+                    <h2>Voice Input</h2>
+                </div>
+                <div class="card-body centered">
+                    <button id="mic-btn" class="mic-btn" aria-label="Start listening">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                            <line x1="12" y1="19" x2="12" y2="23"/>
+                            <line x1="8" y1="23" x2="16" y2="23"/>
+                        </svg>
+                        <span class="pulse-ring"></span>
+                        <span class="pulse-ring delay"></span>
+                    </button>
+                    <p id="mic-status" class="status-text">Tap to start listening</p>
+                    <div id="transcript" class="transcript">
+                        <p class="placeholder-text">Your speech will appear here...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Output Side -->
+            <div class="card output-card">
+                <div class="card-header">
+                    <div class="card-icon-wrap accent">
+                        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14v-4a2 2 0 1 1 4 0v4M10 10V8a2 2 0 1 1 4 0v6M14 10V7a2 2 0 1 1 4 0v7a6 6 0 0 1-6 6H9a6 6 0 0 1-5.196-3L2 14"/></svg>
+                    </div>
+                    <h2>ASL Translation</h2>
+                </div>
+                <div class="card-body">
+                    <div id="sign-output" class="sign-output">
+                        <p class="placeholder-text">ASL fingerspelling will appear here...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ======================== -->
+    <!-- SIGN TO VOICE MODE       -->
+    <!-- ======================== -->
+    <main id="sign-to-voice-panel" class="panel">
+        <div class="panel-grid">
+            <!-- Input Side -->
+            <div class="card input-card">
+                <div class="card-header">
+                    <div class="card-icon-wrap accent">
+                        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14a5 5 0 0 0-10 0"/><rect x="3" y="4" width="14" height="10" rx="2"/><circle cx="10" cy="9" r="2"/></svg>
+                    </div>
+                    <h2>Camera Input</h2>
+                </div>
+                <div class="card-body centered">
+                    <div class="webcam-container" id="webcam-container">
+                        <video id="webcam" autoplay playsinline muted></video>
+                        <canvas id="hand-canvas"></canvas>
+                        <div class="webcam-overlay" id="webcam-overlay">
+                            <button id="start-camera-btn" class="start-camera-btn">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="2" y="5" width="20" height="14" rx="2"/>
+                                    <circle cx="12" cy="12" r="3"/>
+                                    <circle cx="18" cy="8" r="1" fill="currentColor"/>
+                                </svg>
+                                <span>Enable Camera</span>
+                            </button>
+                        </div>
+                        <div class="detected-badge" id="detected-badge">
+                            <span id="detected-letter">—</span>
+                        </div>
+                        <div class="confidence-indicator" id="confidence-indicator">
+                            <div class="confidence-fill" id="confidence-fill"></div>
+                        </div>
+                    </div>
+                    <p id="camera-status" class="status-text">Enable camera to start</p>
+                </div>
+            </div>
+
+            <!-- Output Side -->
+            <div class="card output-card">
+                <div class="card-header">
+                    <div class="card-icon-wrap">
+                        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                    </div>
+                    <h2>Recognized Text</h2>
+                </div>
+                <div class="card-body">
+                    <div id="text-output" class="text-output">
+                        <p class="placeholder-text" id="text-placeholder">Recognized text will appear here...</p>
+                        <span id="recognized-text" class="recognized-text"></span>
+                        <span class="text-cursor"></span>
+                    </div>
+                    <div class="sign-controls">
+                        <button id="space-btn" class="ctrl-btn" title="Add space">
+                            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8v3h10V8"/></svg>
+                            Space
+                        </button>
+                        <button id="backspace-btn" class="ctrl-btn" title="Delete last">
+                            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3H14a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H6l-4-5 4-5z"/><line x1="9" y1="6" x2="12" y2="10"/><line x1="12" y1="6" x2="9" y2="10"/></svg>
+                            Delete
+                        </button>
+                        <button id="clear-btn" class="ctrl-btn danger" title="Clear all">
+                            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="4" y1="4" x2="12" y2="12"/><line x1="12" y1="4" x2="4" y2="12"/></svg>
+                            Clear
+                        </button>
+                        <button id="speak-btn" class="ctrl-btn primary" title="Speak text">
+                            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3L4.5 6H2v4h2.5L8 13V3z"/><path d="M11.54 5.46a4 4 0 0 1 0 5.08"/></svg>
+                            Speak
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Supported Signs Reference -->
+    <section class="reference-section" id="reference-section">
+        <h2 class="section-title">Supported ASL Signs</h2>
+        <p class="section-subtitle">Signs that SignBridge can reliably recognize from your webcam</p>
+        <div id="reference-grid" class="reference-grid"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>SignBridge &mdash; Bridging communication with technology</p>
+        <p class="footer-note">Powered by Web Speech API and MediaPipe Hand Tracking</p>
+    </footer>
+
+    <!-- MediaPipe Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/hands.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils@0.3.1675466862/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils@0.3.1675466124/drawing_utils.js" crossorigin="anonymous"></script>
+    <script src="app.js"></script>
+</body>
+</html>
